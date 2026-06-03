@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boulangerie Leonhard Bretzel — Artisan Boulanger à Genève</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--brown:#3D2B1F;--amber:#C17817;--caramel:#D4A574;--cream:#FDF6EE;--light:#FAF0E4;--white:#fff}
+body{font-family:'Lato',sans-serif;color:var(--brown);background:var(--cream);line-height:1.7}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.2}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;background:rgba(253,246,238,.95);backdrop-filter:blur(10px);z-index:100;border-bottom:1px solid var(--caramel);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 2px 20px rgba(61,43,31,.1)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--amber)}
+.logo span{color:var(--brown);font-weight:400;font-size:.85rem;display:block;letter-spacing:1px}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{font-weight:700;font-size:.9rem;letter-spacing:.5px;position:relative;padding:5px 0}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--amber);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.burger{display:none;cursor:pointer;font-size:1.5rem;color:var(--brown)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(135deg,rgba(61,43,31,.65),rgba(193,120,23,.45)),url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80') center/cover no-repeat;color:var(--white);text-align:center;padding:100px 20px}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);margin-bottom:20px;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.hero p{font-size:1.2rem;max-width:600px;margin:0 auto 35px;font-weight:300;opacity:.95}
+.btn{display:inline-block;padding:15px 40px;background:var(--amber);color:var(--white);border-radius:50px;font-weight:700;font-size:1rem;letter-spacing:.5px;transition:all .3s;border:none;cursor:pointer}
+.btn:hover{background:#a8650f;transform:translateY(-2px);box-shadow:0 8px 25px rgba(193,120,23,.35)}
+
+/* SECTIONS */
+section{padding:90px 0}
+.section-title{text-align:center;font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:15px}
+.section-sub{text-align:center;color:var(--caramel);font-size:1.05rem;margin-bottom:50px;max-width:550px;margin-left:auto;margin-right:auto}
+.bg-light{background:var(--light)}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+.service-card{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(61,43,31,.06);transition:transform .3s}
+.service-card:hover{transform:translateY(-5px)}
+.service-card img{height:220px;object-fit:cover}
+.service-card .content{padding:25px}
+.service-card h3{font-size:1.3rem;margin-bottom:10px;color:var(--amber)}
+.service-card p{font-size:.95rem;color:#6b5744}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-grid img{border-radius:16px;box-shadow:0 8px 30px rgba(61,43,31,.12)}
+.about-grid h3{font-size:1.5rem;margin:20px 0 12px;color:var(--amber)}
+.about-grid p{margin-bottom:15px;font-size:.98rem}
+.values{display:flex;gap:25px;margin-top:25px;flex-wrap:wrap}
+.value-item{text-align:center;flex:1;min-width:100px}
+.value-item i{font-size:1.8rem;color:var(--amber);margin-bottom:8px}
+.value-item span{display:block;font-size:.85rem;font-weight:700}
+
+/* SPECIALTIES */
+.specialties{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px}
+.spec-item{background:var(--white);border-radius:12px;padding:30px 25px;text-align:center;border:2px solid transparent;transition:all .3s}
+.spec-item:hover{border-color:var(--caramel)}
+.spec-item .price{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--amber);margin:10px 0}
+.spec-item h3{font-size:1.15rem;margin-bottom:5px}
+.spec-item p{font-size:.9rem;color:#6b5744}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact-info{display:flex;flex-direction:column;gap:25px}
+.info-row{display:flex;gap:15px;align-items:flex-start}
+.info-row i{font-size:1.3rem;color:var(--amber);margin-top:4px;width:24px;text-align:center}
+.info-row strong{display:block;margin-bottom:3px}
+.contact-form{display:flex;flex-direction:column;gap:15px}
+.contact-form input,.contact-form textarea{padding:14px 18px;border:2px solid var(--caramel);border-radius:10px;font-family:inherit;font-size:.95rem;background:var(--white);color:var(--brown);outline:none;transition:border-color .3s}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--amber)}
+.contact-form textarea{resize:vertical;min-height:120px}
+
+/* FOOTER */
+footer{background:var(--brown);color:rgba(255,255,255,.8);padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;margin-bottom:40px}
+footer h4{color:var(--white);font-family:'Playfair Display',serif;margin-bottom:15px;font-size:1.1rem}
+footer p,.footer-grid a{font-size:.9rem;line-height:1.8}
+.footer-grid a:hover{color:var(--caramel)}
+.footer-bottom{text-align:center;padding-top:25px;border-top:1px solid rgba(255,255,255,.15);font-size:.85rem}
+.socials{display:flex;gap:15px;margin-top:10px}
+.socials a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;transition:all .3s}
+.socials a:hover{background:var(--amber);border-color:var(--amber);color:var(--white)}
+
+/* MOBILE */
+@media(max-width:768px){
+.nav-links{position:fixed;top:70px;left:0;width:100%;background:var(--cream);flex-direction:column;align-items:center;padding:30px 0;gap:20px;transform:translateY(-120%);transition:transform .4s;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.nav-links.open{transform:translateY(0)}
+.burger{display:block}
+.about-grid,.contact-grid{grid-template-columns:1fr}
+.about-grid img{height:300px;object-fit:cover}
+}
+</style>
+<style id="safety">*{opacity:1!important;transform:none!important;visibility:visible!important;animation-delay:0s!important;transition:none!important;}</style></head>
+<body>
+
+<nav id="navbar">
+<div class="container nav-inner">
+<a href="#accueil" class="logo">Leonhard Bretzel<span>Artisan Boulanger</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="#accueil">Accueil</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#apropos">À propos</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<div class="burger" id="burger"><i class="fas fa-bars"></i></div>
+</div>
+</nav>
+
+<section class="hero" id="accueil">
+<div class="container">
+<h1>Le pain, un art de chaque jour</h1>
+<p>Depuis 1987, la Boulangerie Leonhard Bretzel pétrit avec passion des pains, viennoiseries et pâtisseries selon la tradition artisanale genevoise.</p>
+<a href="#services" class="btn">Découvrir nos produits</a>
+</div>
+</section>
+
+<section id="services" class="bg-light">
+<div class="container">
+<h2 class="section-title">Nos Savoir-Faire</h2>
+<p class="section-sub">Chaque matin, avant l'aube, nos artisans donnent vie à des créations qui font la fierté de notre boulangerie depuis près de quarante ans.</p>
+<div class="services-grid">
+
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1549931319-a545753467c8?w=800&q=80" alt="Pains artisanaux">
+<div class="content">
+<h3>Pains Artisanaux</h3>
+<p>Notre mie alvéolée et notre croûte dorée sont le fruit d'un long ferment naturel de 24 heures. Du classique pain de campagne au seigle aux noix, chaque variété raconte l'histoire de notre terroir genevois. Nous utilisons exclusivement des farines biologiques issues de moulins suisses.</p>
+</div>
+</div>
+
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1555951015-6da899b5c2cd?w=800&q=80" alt="Viennoiseries">
+<div class="content">
+<h3>Viennoiseries</h3>
+<p>Croissants feuilletés au beurre AOP, pains au chocolat fondants, chaussons aux pommes caramélisées — nos viennoiseries sont préparées chaque nuit avec un tourage méticuleux. Le beurre Charentes-Poitou que nous sélectionnons garantit un feuilletage croustillant et une texture fondante incomparable.</p>
+</div>
+</div>
+
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1486427944544-d2c246c4df14?w=800&q=80" alt="Pâtisseries">
+<div class="content">
+<h3>Pâtisseries Fines</h3>
+<p>De la tarte aux fruits de saison au fondant au chocolat noir 70%, notre pâtissier crée chaque jour des douceurs qui allient élégance et gourmandise. Nos gâteaux de commande sont réalisés sur mesure pour vos anniversaires, mariages et événements d'entreprise avec le plus grand soin.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="apropos">
+<div class="container">
+<h2 class="section-title">L'Histoire d'une Passion</h2>
+<p class="section-sub">Trois générations de boulangers perpétuent un héritage fait de patience, de savoir-faire et d'amour du métier.</p>
+<div class="about-grid">
+<img src="https://images.unsplash.com/photo-1556217477-d325251ece38?w=800&q=80" alt="Boulanger au travail">
+<div>
+<h3>Des racines profondes dans la tradition</h3>
+<p>Fondée en 1987 par Leonhard Bretzel, notre boulangerie est née d'une conviction simple : le vrai pain se fait avec du temps, de la farine de qualité et des mains expertes. Arrivé d'Allemagne avec son savoir-faire hérité de son père, Leonhard a su s'implanter dans le quartier de Plainpalais en séduisant les Genevois par la régularité et l'authenticité de ses produits.</p>
+<p>Aujourd'hui, son fils Matthias dirige l'atelier avec la même exigence. Il a modernisé les équipements tout en préservant les méthodes de fermentation lente et le pétrissage à la main qui font la signature de la maison. Chaque pain qui sort de notre four est le témoignage vivant de cette transmission.</p>
+<p>Nous sommes fiers de compter parmi nos clients des habitués depuis plus de trente ans, des familles qui élèvent leurs enfants avec nos pains, et des chefs de restaurants genevois qui nous font confiance pour garnir leurs tables.</p>
+<div class="values">
+<div class="value-item">
+<i class="fas fa-wheat-awn"></i>
+<span>Farine bio</span>
+</div>
+<div class="value-item">
+<i class="fas fa-clock"></i>
+<span>24h de levée</span>
+</div>
+<div class="value-item">
+<i class="fas fa-hand-sparkles"></i>
+<span>Fait main</span>
+</div>
+<div class="value-item">
+<i class="fas fa-leaf"></i>
+<span>Sans additifs</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="bg-light" id="specialites">
+<div class="container">
+<h2 class="section-title">Nos Spécialités du Moment</h2>
+<p class="section-sub">Des créations qui varient au fil des saisons, toujours avec le souci de l'excellence.</p>
+<div class="specialties">
+
+<div class="spec-item">
+<div class="price">4.50 CHF</div>
+<h3>Pain de Campagne</h3>
+<p>Mélange de farines de blé et de seigle, levain naturel, croûte épaisse et croustillante.</p>
+</div>
+
+<div class="spec-item">
+<div class="price">2.80 CHF</div>
+<h3>Croissant Pur Beurre</h3>
+<p>Feuilletage 27 couches, beurre AOP Charentes-Poitou, dorure brillante et régulière.</p>
+</div>
+
+<div class="spec-item">
+<div class="price">5.20 CHF</div>
+<h3>Tarte aux Pralines</h3>
+<p>Pâte sablée maison, crème frangipane onctueuse, pralines roses concassées.</p>
+</div>
+
+<div class="spec-item">
+<div class="price">6.80 CHF</div>
+<h3>Épi de Seigle Noix</h3>
+<p>Farine de seigle complète, noix de Grenoble, fermentation longue de 36 heures.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<h2 class="section-title">Venez Nous Rencontrer</h2>
+<p class="section-sub">Notre boutique vous accueille chaque jour dans un cadre chaleureux au cœur de Plainpalais.</p>
+<div class="contact-grid">
+<div class="contact-info">
+<div class="info-row">
+<i class="fas fa-map-marker-alt"></i>
+<div>
+<strong>Adresse</strong>
+Chemin du 23-Août 11<br>1205 Genève, Suisse
+</div>
+</div>
+<div class="info-row">
+<i class="fas fa-phone"></i>
+<div>
+<strong>Téléphone</strong>
++41 22 320 78 45
+</div>
+</div>
+<div class="info-row">
+<i class="fas fa-envelope"></i>
+<div>
+<strong>Email</strong>
+contact@leonhard-bretzel.ch
+</div>
+</div>
+<div class="info-row">
+<i class="fas fa-clock"></i>
+<div>
+<strong>Horaires d'ouverture</strong>
+Lundi – Vendredi : 6h30 – 19h00<br>
+Samedi : 7h00 – 18h00<br>
+Dimanche : 7h30 – 13h00
+</div>
+</div>
+<div class="info-row">
+<i class="fas fa-truck"></i>
+<div>
+<strong>Livraison</strong>
+Service de livraison gratuit à Genève pour les commandes de plus de 50 CHF, du lundi au samedi.
+</div>
+</div>
+</div>
+<form class="contact-form" onsubmit="event.preventDefault();this.innerHTML='<p style=\'text-align:center;padding:40px 0;font-size:1.1rem;color:var(--amber)\'><i class=\'fas fa-check-circle\' style=\'font-size:2rem;display:block;margin-bottom:15px\'></i>Merci pour votre message ! Nous vous répondrons sous 24 heures.</p>'">
+<input type="text" placeholder="Votre nom" required>
+<input type="email" placeholder="Votre email" required>
+<input type="text" placeholder="Objet (ex: commande gâteau)">
+<textarea placeholder="Votre message..." required></textarea>
+<button type="submit" class="btn" style="width:100%;text-align:center">Envoyer le message</button>
+</form>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<h4>Leonhard Bretzel</h4>
+<p>Boulangerie artisanale depuis 1987. Nous fabriquons chaque jour des produits d'exception dans le respect de la tradition et des saisons.</p>
+<div class="socials">
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-linkedin-in"></i></a>
+</div>
+</div>
+<div>
+<h4>Navigation</h4>
+<a href="#accueil" style="display:block">Accueil</a>
+<a href="#services" style="display:block">Nos Services</a>
+<a href="#apropos" style="display:block">À propos</a>
+<a href="#specialites" style="display:block">Spécialités</a>
+<a href="#contact" style="display:block">Contact</a>
+</div>
+<div>
+<h4>Coordonnées</h4>
+<p>Chemin du 23-Août 11<br>1205 Genève, Suisse</p>
+<p>Tél : +41 22 320 78 45<br>Email : contact@leonhard-bretzel.ch</p>
+</div>
+<div>
+<h4>Horaires</h4>
+<p>Lun – Ven : 6h30 – 19h00<br>Samedi : 7h00 – 18h00<br>Dimanche : 7h30 – 13h00</p>
+<p style="margin-top:10px;font-size:.85rem;opacity:.7">Fermé les jours fériés officiels du canton de Genève.</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2024 Boulangerie Leonhard Bretzel — Tous droits réservés — Conçu avec <i class="fas fa-heart" style="color:var(--amber)"></i> à Genève</p>
+</div>
+</div>
+</footer>
+
+<script>
+document.getElementById('burger').addEventListener('click',function(){
+document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(function(link){
+link.addEventListener('click',function(){
+document.getElementById('navLinks').classList.remove('open');
+});
+});
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
+anchor.addEventListener('click',function(e){
+e.preventDefault();
+var target=document.querySelector(this.getAttribute('href'));
+if(target){
+var offset=target.offsetTop-70;
+window.scrollTo({top:offset,behavior:'smooth'});
+}
+});
+});
+window.addEventListener('scroll',function(){
+document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+</script>
+</body>
+</html>
